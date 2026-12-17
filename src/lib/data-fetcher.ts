@@ -5,7 +5,7 @@ import ExcelJS from 'exceljs';
 import { unzipSync } from 'fflate';
 
 const CACHE_DIR = path.join(process.cwd(), '.cache');
-const REPOS_CACHE_FILE = path.join(CACHE_DIR, 'repos.json');
+const REPOS_CACHE_FILE = path.join(CACHE_DIR, 'community-repos.json');
 const ORGS_CACHE_FILE = path.join(CACHE_DIR, 'orgs.json');
 const PLANNING_DATA_CACHE_FILE = path.join(CACHE_DIR, 'planning-data-local-authorities.json');
 const WIKIDATA_ORGS_DIR = path.join(CACHE_DIR, 'wikidata-orgs');
@@ -108,7 +108,7 @@ export async function fetchGithubRepos(): Promise<GithubRepo[]> {
 
   console.log('Fetching GitHub repos...');
   const response = await fetchWithRetry(
-    'https://chrishylanduk.github.io/xgov-opensource-repo-scraper/repos.json'
+    'https://uk-x-gov-software-community.github.io/xgov-opensource-repo-scraper/repos.json'
   );
 
   if (!response.ok) {

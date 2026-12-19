@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-orange: #c2410c;
-  --color-dark-orange: #9a3412;
-  --color-light-orange: #fb923c;
+  --color-brand: #005ca8;
+  --color-dark-brand: #003d71;
+  --color-ink: #142d3c;
   --color-green: #00703c;
   --color-red: #d4351c;
   --color-grey: #505a5f;
-  --color-light-grey: #f3f2f1;
+  --color-light-grey: #eef3f5;
   --color-mid-grey: #b1b4b6;
 
   /* System fonts */
@@ -25,7 +25,7 @@ input[type="checkbox"] {
   -webkit-appearance: none;
   width: 1.125rem;
   height: 1.125rem;
-  border: 2px solid var(--color-mid-grey);
+  border: 2px solid var(--color-ink);
   background: white;
   flex-shrink: 0;
   cursor: pointer;
@@ -34,8 +34,8 @@ input[type="checkbox"] {
 }
 
 input[type="checkbox"]:checked {
-  background: var(--color-orange);
-  border-color: var(--color-orange);
+  background: var(--color-brand);
+  border-color: var(--color-brand);
 }
 
 input[type="checkbox"]:checked::after {
@@ -52,6 +52,44 @@ input[type="checkbox"]:checked::after {
 }
 
 input[type="checkbox"]:focus-visible {
-  outline: 3px solid var(--color-orange);
+  outline: 3px solid var(--color-brand);
   outline-offset: 2px;
+}
+
+.intro {
+  margin-top: -2rem;
+  padding-block: 2rem;
+  background: #e3f6f1;
+  box-shadow: 0 0 0 100vmax #e3f6f1;
+  clip-path: inset(0 -100vmax);
+}
+
+a, summary {
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+td:first-child a {
+  font-weight: 600;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid #ffdd00 !important;
+  box-shadow: 0 0 0 5px #142d3c !important;
+}
+
+a:focus-visible, summary:focus-visible {
+  color: #142d3c;
+  background: #ffdd00;
 }

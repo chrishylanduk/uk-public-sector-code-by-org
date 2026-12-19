@@ -1,5 +1,6 @@
 'use client';
 
+import { Search } from 'lucide-react';
 import type { FilterState, GroupedFormats } from '@/lib/types';
 
 interface Props {
@@ -36,7 +37,7 @@ function FormatCheckbox({ format, count, filters, onFiltersChange }: {
   );
 }
 
-const btnClass = 'text-xs underline hover:text-orange focus:outline-2 focus:outline-orange text-grey';
+const btnClass = 'text-xs underline hover:text-brand focus:outline-2 focus:outline-brand text-grey';
 
 export default function SearchAndFilter({ filters, onFiltersChange, availableFormats, formatCounts }: Props) {
 
@@ -57,22 +58,25 @@ export default function SearchAndFilter({ filters, onFiltersChange, availableFor
   return (
     <div className="space-y-4">
       <div>
-        <label htmlFor="search" className="block font-bold mb-2">
+        <label htmlFor="search" className="block text-xl font-bold mb-2">
           Search by organisation name
         </label>
-        <input
-          id="search"
-          type="text"
-          value={filters.searchQuery}
-          onChange={(e) => onFiltersChange({ ...filters, searchQuery: e.target.value })}
-          placeholder="Search organisations"
-          className="w-full max-w-md px-3 py-2 border-2 border-mid-grey focus:outline-none focus:border-orange focus:ring-2 focus:ring-orange"
-          aria-label="Search organisations by name"
-        />
+        <div className="relative max-w-2xl">
+          <Search aria-hidden="true" className="absolute top-3 left-3 pointer-events-none" />
+          <input
+            id="search"
+            type="search"
+            value={filters.searchQuery}
+            onChange={(e) => onFiltersChange({ ...filters, searchQuery: e.target.value })}
+            placeholder="For example, Cabinet Office"
+            className="w-full pl-11 pr-2 h-12 text-base sm:text-lg border-2 border-ink focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand"
+            aria-label="Search organisations by name"
+          />
+        </div>
       </div>
 
       <details>
-        <summary className="font-bold cursor-pointer select-none">Filter by organisation type</summary>
+        <summary className="font-bold cursor-pointer select-none text-brand underline">Filter by organisation type</summary>
         <div className="mt-3 pl-4 border-l-2 border-mid-grey">
         <div className="mb-3 flex gap-3">
           <button type="button" className={btnClass} onClick={() => selectGroup(allFormats)}>

@@ -66,7 +66,7 @@ export default async function OrganisationPage({
           <li>
             <Link
               href="/"
-              className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+              className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
             >
               Home
             </Link>
@@ -78,24 +78,24 @@ export default async function OrganisationPage({
         </ol>
       </nav>
 
-      <h2 className="text-3xl font-bold mb-2">{org.name}</h2>
+      <h1 className="text-3xl md:text-4xl tracking-tight font-bold mb-2">{org.name}</h1>
       <p className="text-grey mb-1">{org.format}</p>
       <p className={`text-sm ${org.fte == null && org.digitalDataFte == null ? 'mb-6' : 'mb-1'}`}>
-        <svg className="inline-block w-4 h-4 mr-1 text-orange" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <svg className="inline-block w-4 h-4 mr-1 text-brand" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         <a
           href={org.webUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange break-all"
+          className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand break-all"
         >
           {org.webUrl}
         </a>
       </p>
       {(org.fte != null || org.digitalDataFte != null) && (
         <p className="text-sm mb-6 text-grey">
-          {org.fte != null && <span>Total FTE: <span className="font-semibold text-dark-orange">{org.fte.toLocaleString('en-GB')}</span></span>}
+          {org.fte != null && <span>Total FTE: <span className="font-semibold text-dark-brand">{org.fte.toLocaleString('en-GB')}</span></span>}
           {org.fte != null && org.digitalDataFte != null && <span className="mx-2">·</span>}
-          {org.digitalDataFte != null && <span>Digital &amp; data FTE: <span className="font-semibold text-dark-orange">{org.digitalDataFte.toLocaleString('en-GB')}</span></span>}
+          {org.digitalDataFte != null && <span>Digital &amp; data FTE: <span className="font-semibold text-dark-brand">{org.digitalDataFte.toLocaleString('en-GB')}</span></span>}
         </p>
       )}
       {(() => {
@@ -109,7 +109,7 @@ export default async function OrganisationPage({
                 Part of{' '}
                 <Link
                   href={`/org/${parent.slug}`}
-                  className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+                  className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
                 >
                   {parent.name}
                 </Link>
@@ -123,7 +123,7 @@ export default async function OrganisationPage({
                     {i > 0 && ', '}
                     <Link
                       href={`/org/${sub.slug}`}
-                      className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+                      className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
                     >
                       {sub.name}
                     </Link>
@@ -139,26 +139,26 @@ export default async function OrganisationPage({
         <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 ${org.unavailableRepos?.length ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
           <div>
             <p className="text-sm text-grey mb-1">Stars of active repositories</p>
-            <p className="text-3xl font-bold text-dark-orange">
+            <p className="text-3xl font-bold text-dark-brand">
               {org.totalStars.toLocaleString('en-GB')}
             </p>
           </div>
           <div>
             <p className="text-sm text-grey mb-1">Active repositories</p>
-            <p className="text-3xl font-bold text-dark-orange">
+            <p className="text-3xl font-bold text-dark-brand">
               <StatLink filterValue="active" scrollTarget="repositories">{org.repoCount.toLocaleString('en-GB')}</StatLink>
             </p>
           </div>
           <div>
             <p className="text-sm text-grey mb-1">Live repositories</p>
-            <p className="text-3xl font-bold text-dark-orange">
+            <p className="text-3xl font-bold text-dark-brand">
               <StatLink filterValue="all" scrollTarget="repositories">{org.totalRepoCount.toLocaleString('en-GB')}</StatLink>
             </p>
           </div>
           {org.unavailableRepos?.length ? (
             <div>
               <p className="text-sm text-grey mb-1">Unavailable repositories</p>
-              <p className="text-3xl font-bold text-dark-orange">
+              <p className="text-3xl font-bold text-dark-brand">
                 <StatLink filterValue="unavailable" scrollTarget="repositories">{org.unavailableRepos.length.toLocaleString('en-GB')}</StatLink>
               </p>
             </div>
@@ -217,7 +217,7 @@ export default async function OrganisationPage({
                       href={`https://github.com/${githubOrg}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+                      className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
                     >
                       {githubOrg}
                     </a>

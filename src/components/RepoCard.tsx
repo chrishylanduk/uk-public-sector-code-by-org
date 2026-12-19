@@ -7,10 +7,10 @@ interface Props {
 
 export default function RepoCard({ repo }: Props) {
   return (
-    <article className="border border-mid-grey rounded p-4 hover:border-orange transition-colors">
+    <article className="border-t border-mid-grey py-5 hover:bg-light-grey">
       <div className="flex items-center gap-4">
         <div className="flex-shrink-0 flex flex-col items-center justify-center min-w-[4rem]">
-          <span className="flex items-center font-bold text-dark-orange text-sm" title={`${repo.stargazersCount} stars`}>
+          <span className="flex items-center font-bold text-dark-brand text-sm" title={`${repo.stargazersCount} stars`}>
             <svg
               className="w-4 h-4 mr-1 text-yellow-500"
               fill="currentColor"
@@ -23,7 +23,7 @@ export default function RepoCard({ repo }: Props) {
           </span>
         </div>
 
-        <div className="flex-1">
+        <div className="flex-1 min-w-0 wrap-anywhere">
           <div className="flex items-start justify-between mb-2 flex-wrap gap-2">
             <div className="flex items-center gap-2 flex-wrap">
               <h4 className="text-lg font-bold">
@@ -31,7 +31,7 @@ export default function RepoCard({ repo }: Props) {
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+                  className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
                 >
                   {repo.name}
                 </a>
@@ -44,7 +44,7 @@ export default function RepoCard({ repo }: Props) {
             </div>
             {repo.language && (
               <span className="flex items-center text-sm text-grey">
-                <span className="w-3 h-3 rounded-full bg-orange mr-1" aria-hidden="true" />
+                <span className="w-3 h-3 rounded-full bg-brand mr-1" aria-hidden="true" />
                 {repo.language}
               </span>
             )}
@@ -63,7 +63,7 @@ export default function RepoCard({ repo }: Props) {
               href={`https://github.com/${repo.owner}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-dark-orange focus:outline-2 focus:outline-orange"
+              className="hover:text-dark-brand focus:outline-2 focus:outline-brand"
             >
               github.com/{repo.owner}
             </a>

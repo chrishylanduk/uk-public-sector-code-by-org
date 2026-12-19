@@ -4,7 +4,7 @@ import { processOrganisationData, getOrgList, getGroupedFormats } from '@/lib/da
 import OrgDirectory from '@/components/OrgDirectory';
 import StaticOrgTable from '@/components/StaticOrgTable';
 import LocalTime from '@/components/LocalTime';
-import Link from 'next/link';
+import Image from 'next/image';
 
 
 export default async function HomePage() {
@@ -24,31 +24,29 @@ export default async function HomePage() {
 
   return (
     <div>
-      <div className="mb-10 max-w-3xl">
-        <h2 className="text-4xl font-bold mb-4 leading-tight tracking-tight">
-          Explore all the open source code from each UK public sector organisation
-        </h2>
-        <p className="text-lg mb-3">
-          Powered by a mapping of UK public sector organisations to their GitHub accounts, because each organisation has up to 20 accounts.
-        </p>
-        <p className="text-lg mb-3">
-          The mapping data is open and available for others to use:{' '}
-          <Link
-            href="/data"
-            className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
-          >
-            get the mapping data
-          </Link>
-          .
-        </p>
-        <p className="text-base mb-3">
-          Currently tracking <strong>{orgList.length} organisations</strong> and{' '}
-          <strong>{totalLiveRepos.toLocaleString('en-GB')} live repositories</strong>, of which{' '}
-          <strong>{totalActiveRepos.toLocaleString('en-GB')} are active</strong> (not archived, pushed to within 180 days).
-        </p>
-        <p className="text-sm text-grey">
-          Data last updated: <LocalTime iso={buildDate.toISOString()} />
-        </p>
+      <div className="intro mb-8 flex items-center justify-between gap-6">
+        <div>
+          <h1 className="font-bold text-4xl md:text-5xl tracking-tight leading-tight">
+            Explore public sector code
+          </h1>
+          <p className="text-lg md:text-xl max-w-2xl mt-3">
+            Find open source projects across the GitHub accounts of UK government departments, councils and other public bodies.
+          </p>
+          <dl className="grid grid-cols-3 sm:flex gap-2 sm:gap-10 my-5">
+            {[
+              ['Organisations', orgList.length],
+              ['Live repositories', totalLiveRepos],
+              ['Active repositories', totalActiveRepos],
+            ].map(([label, value]) => (
+              <div key={label} className="flex flex-col-reverse justify-end">
+                <dt className="text-xs sm:text-base">{label}</dt>
+                <dd className="font-bold text-xl sm:text-3xl">{value.toLocaleString('en-GB')}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-sm text-grey">Updated <LocalTime iso={buildDate.toISOString()} /></p>
+        </div>
+        <Image src="/civic.svg" width={360} height={210} alt="" className="hidden lg:block w-[30%]" />
       </div>
 
       <Suspense fallback={<StaticOrgTable entries={orgList} hasUnavailableData={hasUnavailableData} />}>

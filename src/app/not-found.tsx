@@ -8,13 +8,13 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="max-w-lg">
-      <h2 className="text-3xl font-bold mb-4">Page not found</h2>
+      <h1 className="text-3xl md:text-4xl tracking-tight font-bold mb-4">Page not found</h1>
       <p className="text-grey mb-6">
         The page you&apos;re looking for doesn&apos;t exist. It may have been moved or the URL may be incorrect.
       </p>
       <Link
         href="/"
-        className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+        className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
       >
         Go to homepage
       </Link>

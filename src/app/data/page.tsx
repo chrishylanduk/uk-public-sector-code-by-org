@@ -47,7 +47,7 @@ export default function DataPage() {
           <li>
             <Link
               href="/"
-              className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+              className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
             >
               Home
             </Link>
@@ -57,15 +57,15 @@ export default function DataPage() {
         </ol>
       </nav>
 
-      <h2 className="text-3xl font-bold mb-3">Organisation mapping</h2>
+      <h1 className="text-3xl md:text-4xl tracking-tight font-bold mb-3">Organisation mapping</h1>
       <p className="text-lg mb-6">
         A mapping of GitHub accounts to UK public sector organisations.
         Each entry has a <code className="font-mono bg-gray-100 px-1">type</code> field:{' '}
         <code className="font-mono bg-gray-100 px-1">gov_uk</code> entries reference the{' '}
-        <a href="https://www.gov.uk/api/organisations" target="_blank" rel="noopener noreferrer" className="text-orange underline hover:text-dark-orange">GOV.UK Organisations API</a>.{' '}
+        <a href="https://www.gov.uk/api/organisations" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">GOV.UK Organisations API</a>.{' '}
         <code className="font-mono bg-gray-100 px-1">english_council</code> entries reference the{' '}
-        <a href="https://www.planning.data.gov.uk/dataset/local-authority" target="_blank" rel="noopener noreferrer" className="text-orange underline hover:text-dark-orange">planning.data.gov.uk local authority dataset</a>.{' '}
-        All entries include a <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer" className="text-orange underline hover:text-dark-orange">Wikidata</a> ID.
+        <a href="https://www.planning.data.gov.uk/dataset/local-authority" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">planning.data.gov.uk local authority dataset</a>.{' '}
+        All entries include a <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">Wikidata</a> ID.
       </p>
 
       <p className="text-sm text-grey mb-4">The URLs below are permanent - safe to use in automated pipelines.</p>
@@ -73,20 +73,20 @@ export default function DataPage() {
       <div className="flex flex-wrap gap-3 mb-3">
         <a
           href={RAW_URL}
-          className="inline-block bg-orange text-white px-4 py-2 rounded hover:bg-dark-orange focus:outline-2 focus:outline-orange font-semibold"
+          className="inline-block bg-brand text-white px-4 py-2 rounded hover:bg-dark-brand focus:outline-2 focus:outline-brand font-semibold"
         >
           View JSON
         </a>
         <a
           href={CSV_URL}
-          className="inline-block bg-orange text-white px-4 py-2 rounded hover:bg-dark-orange focus:outline-2 focus:outline-orange font-semibold"
+          className="inline-block bg-brand text-white px-4 py-2 rounded hover:bg-dark-brand focus:outline-2 focus:outline-brand font-semibold"
         >
           View CSV
         </a>
       </div>
       <p className="text-sm text-grey mb-8">
         Licence:{' '}
-        <a href="https://opensource.org/licenses/MIT" className="underline hover:text-orange" target="_blank" rel="noopener noreferrer">MIT</a>
+        <a href="https://opensource.org/licenses/MIT" className="underline hover:text-brand" target="_blank" rel="noopener noreferrer">MIT</a>
       </p>
 
       <section className="mb-10">
@@ -96,7 +96,7 @@ export default function DataPage() {
 
         <h5 className="font-bold mb-2">Schema</h5>
         <p className="text-sm mb-4">
-          <a href={SCHEMA_URL} className="text-orange underline hover:text-dark-orange font-mono" target="_blank" rel="noopener noreferrer">org-mapping.schema.json</a>
+          <a href={SCHEMA_URL} className="text-brand underline hover:text-dark-brand font-mono" target="_blank" rel="noopener noreferrer">org-mapping.schema.json</a>
         </p>
 
         <h5 className="font-bold mb-2">Example</h5>
@@ -132,7 +132,7 @@ export default function DataPage() {
         <h5 className="font-bold mb-2">Fields</h5>
         <div className="overflow-x-auto mb-10"><table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-light-grey border-b-2 border-dark-orange">
+            <tr className="bg-light-grey border-b-2 border-dark-brand">
               <th scope="col" className="px-3 py-2 text-left font-bold">Field</th>
               <th scope="col" className="px-3 py-2 text-left font-bold">Description</th>
             </tr>
@@ -187,7 +187,7 @@ edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsecto
         <h5 className="font-bold mb-2">Columns</h5>
         <div className="overflow-x-auto"><table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-light-grey border-b-2 border-dark-orange">
+            <tr className="bg-light-grey border-b-2 border-dark-brand">
               <th scope="col" className="px-3 py-2 text-left font-bold">Column</th>
               <th scope="col" className="px-3 py-2 text-left font-bold">Description</th>
             </tr>
@@ -231,13 +231,13 @@ edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsecto
           Data sources used to build and enrich this site. Many fields in the mapping are keys into these datasets.
         </p>
         <ul className="space-y-6 [&_code]:break-all">
-          <li className="border-l-4 border-orange pl-4">
+          <li className="border-l-4 border-brand pl-4">
             <p className="font-bold mb-1">
               <a
                 href="https://github.com/uk-x-gov-software-community/xgov-opensource-repo-scraper"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-orange underline hover:text-dark-orange"
+                className="text-brand underline hover:text-dark-brand"
               >
                 UK X-Gov Open Source Repo Scraper
               </a>
@@ -245,13 +245,13 @@ edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsecto
             <p className="text-sm text-grey mb-1">GitHub repository data for UK public sector organisations, maintained by the UK cross-government software community.</p>
             <p className="text-sm">Use the <code className="font-mono bg-gray-100 px-1">github_accounts</code> field to filter repos by owner. Each entry in the scraper JSON has an <code className="font-mono bg-gray-100 px-1">owner</code> field matching the GitHub account name.</p>
           </li>
-          <li className="border-l-4 border-orange pl-4">
+          <li className="border-l-4 border-brand pl-4">
             <p className="font-bold mb-1">
               <a
                 href="https://www.gov.uk/api/organisations"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-orange underline hover:text-dark-orange"
+                className="text-brand underline hover:text-dark-brand"
               >
                 GOV.UK Organisations API
               </a>
@@ -259,13 +259,13 @@ edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsecto
             <p className="text-sm text-grey mb-1">Official metadata for central government organisations — names, formats, status, parent/child relationships. Open Government Licence.</p>
             <p className="text-sm">Use <code className="font-mono bg-gray-100 px-1">govuk_slug</code> to query a specific organisation: <code className="font-mono bg-gray-100 px-1">GET https://www.gov.uk/api/organisations/{'{govuk_slug}'}</code>. Or fetch the full list paginated from <code className="font-mono bg-gray-100 px-1">https://www.gov.uk/api/organisations</code>.</p>
           </li>
-          <li className="border-l-4 border-orange pl-4">
+          <li className="border-l-4 border-brand pl-4">
             <p className="font-bold mb-1">
               <a
                 href="https://www.planning.data.gov.uk/dataset/local-authority"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-orange underline hover:text-dark-orange"
+                className="text-brand underline hover:text-dark-brand"
               >
                 planning.data.gov.uk — Local authority dataset
               </a>
@@ -273,13 +273,13 @@ edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsecto
             <p className="text-sm text-grey mb-1">Official metadata for English local authorities — names, types, ONS codes, websites. Open Government Licence.</p>
             <p className="text-sm">Use <code className="font-mono bg-gray-100 px-1">england_planning_data_reference</code> to query a specific authority: <code className="font-mono bg-gray-100 px-1">GET https://www.planning.data.gov.uk/entity.json?dataset=local-authority&reference={'{england_planning_data_reference}'}</code>.</p>
           </li>
-          <li className="border-l-4 border-orange pl-4">
+          <li className="border-l-4 border-brand pl-4">
             <p className="font-bold mb-1">
               <a
                 href="https://www.wikidata.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-orange underline hover:text-dark-orange"
+                className="text-brand underline hover:text-dark-brand"
               >
                 Wikidata
               </a>
@@ -287,13 +287,13 @@ edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsecto
             <p className="text-sm text-grey mb-1">Structured data about organisations including names, websites, and relationships. CC0.</p>
             <p className="text-sm">Use <code className="font-mono bg-gray-100 px-1">wikidata_id</code> to look up an entity directly at <code className="font-mono bg-gray-100 px-1">https://www.wikidata.org/entity/{'{wikidata_id}'}</code>, or query via SPARQL at <code className="font-mono bg-gray-100 px-1">https://query.wikidata.org/sparql</code> using <code className="font-mono bg-gray-100 px-1">BIND(wd:{'{wikidata_id}'} AS ?item)</code>.</p>
           </li>
-          <li className="border-l-4 border-orange pl-4">
+          <li className="border-l-4 border-brand pl-4">
             <p className="font-bold mb-1">
               <a
                 href="https://www.gov.uk/government/collections/civil-service-statistics"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-orange underline hover:text-dark-orange"
+                className="text-brand underline hover:text-dark-brand"
               >
                 Civil Service Statistics
               </a>
@@ -301,20 +301,20 @@ edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsecto
             <p className="text-sm text-grey mb-1">Annual FTE data for civil service departments and agencies, published by the Cabinet Office. Used to populate Total FTE and Digital &amp; data FTE figures for central government organisations on this site.</p>
             <p className="text-sm">Matched to organisations via GOV.UK organisation titles. Data from Table 8A (FTE by profession and department).</p>
           </li>
-          <li className="border-l-4 border-orange pl-4">
+          <li className="border-l-4 border-brand pl-4">
             <p className="font-bold mb-1">
               <a
                 href="https://www.local.gov.uk/publications/ons-quarterly-public-sector-employment-survey"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-orange underline hover:text-dark-orange"
+                className="text-brand underline hover:text-dark-brand"
               >
                 LGA Quarterly Workforce Survey (QPSES)
               </a>
             </p>
             <p className="text-sm text-grey mb-1">Quarterly headcount and FTE data for English and Welsh local authorities, published by the Local Government Association.</p>
             <p className="text-sm">Used to populate the Total FTE figures shown for English councils on this site. Matched to councils via{' '}
-              <a href="https://www.data.gov.uk/dataset/cbaf0333-3548-4e42-8a8f-6dc5376bc360/local-authority-districts-december-2024-names-and-codes-in-the-uk" target="_blank" rel="noopener noreferrer" className="text-orange underline hover:text-dark-orange">ONS geography codes</a>.
+              <a href="https://www.data.gov.uk/dataset/cbaf0333-3548-4e42-8a8f-6dc5376bc360/local-authority-districts-december-2024-names-and-codes-in-the-uk" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">ONS geography codes</a>.
             </p>
           </li>
         </ul>
@@ -328,7 +328,7 @@ edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsecto
             href="https://github.com/chrishylanduk/uk-public-sector-code-by-org"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-orange underline hover:text-dark-orange"
+            className="text-brand underline hover:text-dark-brand"
           >
             open an issue or pull request on GitHub
           </a>

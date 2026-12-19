@@ -69,8 +69,8 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
       onClick={() => handleFilterChange(value)}
       aria-pressed={effectiveFilter === value}
       aria-label={FILTER_LABELS[value]}
-      className={`px-3 py-1.5 text-sm focus:outline-2 focus:outline-orange
-        ${effectiveFilter === value ? 'bg-orange text-white font-medium' : 'bg-white hover:bg-light-grey'}
+      className={`px-3 py-1.5 text-sm focus:outline-2 focus:outline-brand
+        ${effectiveFilter === value ? 'bg-brand text-white font-medium' : 'bg-white hover:bg-light-grey'}
         ${borderLeft ? 'border-l border-mid-grey' : ''}`}
     >
       {label}
@@ -115,7 +115,7 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
                     href={`https://github.com/${repo.owner}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+                    className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
                   >
                     {repo.owner}
                   </a>
@@ -125,7 +125,7 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
                     href={repo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+                    className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
                   >
                     {repo.name}
                   </a>
@@ -147,7 +147,7 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
           <button
             onClick={() => { setCurrentPage((p) => Math.max(1, p - 1)); scrollToRepos(); }}
             disabled={currentPage === 1}
-            className="px-4 py-2 bg-orange text-white rounded hover:bg-dark-orange disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-orange"
+            className="px-4 py-2 bg-brand text-white rounded hover:bg-dark-brand disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-brand"
             aria-label="Previous page"
           >
             Previous
@@ -156,7 +156,7 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
           <button
             onClick={() => { setCurrentPage((p) => Math.min(totalPages, p + 1)); scrollToRepos(); }}
             disabled={currentPage === totalPages}
-            className="px-4 py-2 bg-orange text-white rounded hover:bg-dark-orange disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-orange"
+            className="px-4 py-2 bg-brand text-white rounded hover:bg-dark-brand disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-brand"
             aria-label="Next page"
           >
             Next

@@ -31,8 +31,9 @@ export default async function HomePage() {
             Explore UK public sector code
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mt-3">
-            Find open source repositories by organisation, even when they&apos;re spread across multiple GitHub accounts.
-            Download the mapping of GitHub accounts to public sector organisations as CSV or JSON.
+            Public sector organisations often publish code across multiple GitHub accounts.
+            We’ve mapped those accounts to the organisations behind them, so you can explore all their code in one place.
+            You can download the mapping to use in your own projects.
           </p>
           <dl className="grid grid-cols-3 sm:flex gap-2 sm:gap-10 my-5">
             {[

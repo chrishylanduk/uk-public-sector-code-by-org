@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-brand: #005ca8;
-  --color-dark-brand: #003d71;
-  --color-ink: #142d3c;
+  --color-brand: #b63806;
+  --color-dark-brand: #842600;
+  --color-ink: #29221f;
   --color-green: #00703c;
   --color-red: #d4351c;
   --color-grey: #505a5f;
-  --color-light-grey: #eef3f5;
+  --color-light-grey: #f6f4f2;
   --color-mid-grey: #b1b4b6;
 
   /* System fonts */
@@ -59,8 +59,8 @@ input[type="checkbox"]:focus-visible {
 .intro {
   margin-top: -2rem;
   padding-block: 2rem;
-  background: #e3f6f1;
-  box-shadow: 0 0 0 100vmax #e3f6f1;
+  background: #fff1e2;
+  box-shadow: 0 0 0 100vmax #fff1e2;
   clip-path: inset(0 -100vmax);
 }
 
@@ -86,10 +86,10 @@ button:not(:disabled) {
 
 :where(a, button, input, select, summary):focus-visible {
   outline: 3px solid #ffdd00 !important;
-  box-shadow: 0 0 0 5px #142d3c !important;
+  box-shadow: 0 0 0 5px #29221f !important;
 }
 
 a:focus-visible, summary:focus-visible {
-  color: #142d3c;
+  color: #29221f;
   background: #ffdd00;
 }

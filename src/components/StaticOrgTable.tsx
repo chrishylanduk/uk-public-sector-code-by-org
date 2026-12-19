@@ -26,7 +26,7 @@ export default function StaticOrgTable({ entries, hasUnavailableData }: Props) {
       <table className="w-full border-collapse">
         <caption className="text-xs text-grey pb-2 text-left">{key}</caption>
         <thead>
-          <tr className="bg-light-grey [&>th]:shadow-[0_2px_0_0_#142d3c]">
+          <tr className="bg-light-grey [&>th]:shadow-[0_2px_0_0_#29221f]">
             <th scope="col" className="px-4 py-3 text-left font-bold">Organisation</th>
             <th scope="col" className="px-4 py-3 text-left font-bold hidden md:table-cell">Type</th>
             <th scope="col" className="px-4 py-3 text-right font-bold">Stars of active repos</th>

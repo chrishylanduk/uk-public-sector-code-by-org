@@ -297,7 +297,7 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
               : <><strong>Active:</strong> currently on GitHub, not archived, and pushed to within 180 days. <strong>Live:</strong> currently on GitHub.</>}
           </caption>
           <thead className="sticky top-0 z-10">
-            <tr className="bg-light-grey shadow-[0_2px_0_0_#142d3c]">
+            <tr className="bg-light-grey shadow-[0_2px_0_0_#29221f]">
               <th scope="col" className="px-4 py-3 text-left font-bold" aria-sort={getAriaSortValue('name')}>
                 <button onClick={() => handleSort('name')} className="flex items-center hover:underline focus:outline-2 focus:outline-brand" aria-label="Sort by organisation name">
                   Organisation{getSortIcon('name')}

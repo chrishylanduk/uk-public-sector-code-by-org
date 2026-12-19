@@ -4,6 +4,7 @@ import { processOrganisationData, getOrgList, getGroupedFormats } from '@/lib/da
 import OrgDirectory from '@/components/OrgDirectory';
 import StaticOrgTable from '@/components/StaticOrgTable';
 import LocalTime from '@/components/LocalTime';
+import Link from 'next/link';
 import Image from 'next/image';
 
 
@@ -17,7 +18,8 @@ export default async function HomePage() {
   const formats = getGroupedFormats(organisations);
 
   const buildDate = new Date();
-  const totalActiveRepos = orgList.reduce((sum, entry) => sum + entry.repoCount, 0);
+  const accountCount = new Set(orgList.flatMap(org => org.githubOrgs.map(name => name.toLowerCase()))).size;
+  const nhs = orgList.find(org => org.slug === 'nhs-england');
   const totalLiveRepos = orgList.reduce((sum, entry) => sum + entry.totalRepoCount, 0);
   const totalUnavailableRepos = orgList.reduce((sum, entry) => sum + (entry.unavailableRepoCount ?? 0), 0);
   const hasUnavailableData = totalUnavailableRepos > 0;
@@ -27,16 +29,19 @@ export default async function HomePage() {
       <div className="intro mb-8 flex items-center justify-between gap-6">
         <div>
           <h1 className="font-bold text-4xl md:text-5xl tracking-tight leading-tight">
-            Explore public sector code
+            UK public sector code, mapped
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mt-3">
-            Find open source projects across the GitHub accounts of UK government departments, councils and other public bodies.
+            {nhs && nhs.githubOrgs.length > 1 && (
+              <>Our data links NHS England to <Link href={`/org/${nhs.slug}`} className="text-brand underline font-bold">{nhs.githubOrgs.length} GitHub accounts</Link>. </>
+            )}
+            We match GitHub accounts to the public bodies behind them so you can explore their code in one place or reuse the mapping in your own analysis.
           </p>
           <dl className="grid grid-cols-3 sm:flex gap-2 sm:gap-10 my-5">
             {[
               ['Organisations', orgList.length],
+              ['GitHub accounts', accountCount],
               ['Live repositories', totalLiveRepos],
-              ['Active repositories', totalActiveRepos],
             ].map(([label, value]) => (
               <div key={label} className="flex flex-col-reverse justify-end">
                 <dt className="text-xs sm:text-base">{label}</dt>
@@ -44,6 +49,9 @@ export default async function HomePage() {
               </div>
             ))}
           </dl>
+          <Link href="/data" className="inline-block bg-brand text-white font-bold text-sm sm:text-base px-3 sm:px-4 py-3 mb-4 shadow-[0_3px_0_#682000] hover:bg-dark-brand">
+            Get the mapping data <span className="font-normal whitespace-nowrap">(CSV or JSON)</span> →
+          </Link>
           <p className="text-sm text-grey">Updated <LocalTime iso={buildDate.toISOString()} /></p>
         </div>
         <Image src="/civic.svg" width={360} height={210} alt="" className="hidden lg:block w-[30%]" />

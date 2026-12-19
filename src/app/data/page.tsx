@@ -59,13 +59,8 @@ export default function DataPage() {
 
       <h1 className="text-3xl md:text-4xl tracking-tight font-bold mb-3">Organisation mapping</h1>
       <p className="text-lg mb-6">
-        A mapping of GitHub accounts to UK public sector organisations.
-        Each entry has a <code className="font-mono bg-gray-100 px-1">type</code> field:{' '}
-        <code className="font-mono bg-gray-100 px-1">gov_uk</code> entries reference the{' '}
-        <a href="https://www.gov.uk/api/organisations" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">GOV.UK Organisations API</a>.{' '}
-        <code className="font-mono bg-gray-100 px-1">english_council</code> entries reference the{' '}
-        <a href="https://www.planning.data.gov.uk/dataset/local-authority" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">planning.data.gov.uk local authority dataset</a>.{' '}
-        All entries include a <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">Wikidata</a> ID.
+        Use this open dataset to group GitHub repositories by UK public sector organisation.
+        Choose CSV for a spreadsheet or JSON for a list of accounts grouped by organisation.
       </p>
 
       <p className="text-sm text-grey mb-4">The URLs below are permanent - safe to use in automated pipelines.</p>
@@ -91,6 +86,14 @@ export default function DataPage() {
 
       <section className="mb-10">
         <h3 className="text-2xl font-bold mb-6">Format</h3>
+        <p className="mb-4">
+          Each entry has a <code className="font-mono bg-gray-100 px-1">type</code> field:{' '}
+          <code className="font-mono bg-gray-100 px-1">gov_uk</code> entries reference the{' '}
+          <a href="https://www.gov.uk/api/organisations" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">GOV.UK Organisations API</a>.{' '}
+          <code className="font-mono bg-gray-100 px-1">english_council</code> entries reference the{' '}
+          <a href="https://www.planning.data.gov.uk/dataset/local-authority" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">planning.data.gov.uk local authority dataset</a>.{' '}
+          All entries include a <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">Wikidata</a> ID.
+        </p>
 
         <h4 className="text-lg font-bold mb-3">JSON</h4>
 

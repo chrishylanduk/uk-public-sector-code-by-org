@@ -23,7 +23,7 @@ export default async function OgImage() {
     (
       <div
         style={{
-          background: '#142d3c',
+          background: '#842600',
           width: '100%',
           height: '100%',
           display: 'flex',

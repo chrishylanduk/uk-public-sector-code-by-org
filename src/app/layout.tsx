@@ -37,10 +37,10 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-screen flex flex-col bg-white text-ink">
         <SkipLink />
-        <header className="bg-ink text-white border-b-4 border-[#54d6bb]">
+        <header className="bg-dark-brand text-white border-b-4 border-[#ff9448]">
           <nav aria-label="Main" className="max-w-7xl mx-auto px-4 flex items-center justify-between gap-5 py-4">
             <Link href="/" className="flex items-center gap-3 font-bold text-lg sm:text-2xl leading-tight tracking-tight hover:underline">
-              <span aria-hidden="true" className="text-[#54d6bb] font-mono text-3xl tracking-tighter">&gt;_</span>
+              <span aria-hidden="true" className="text-[#ff9448] font-mono text-3xl tracking-tighter">&gt;_</span>
               {SITE_NAME}
             </Link>
             <Link href="/data" className="underline text-sm sm:text-lg shrink-0">Mapping data</Link>

@@ -143,7 +143,7 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
 
   const OrgCard = ({ entry, depth = 0 }: { entry: OrgEntry; depth?: number }) => (
     <div className={`border-b border-mid-grey py-3 ${depth === 1 ? 'pl-6' : depth === 2 ? 'pl-12' : depth >= 3 ? 'pl-18' : ''}`}>
-      {depth > 0 && <span className="text-grey mr-1 text-sm" aria-hidden="true"><CornerDownRight size={16} className="inline" /></span>}
+      {depth > 0 && <span className="text-grey mr-1 text-base" aria-hidden="true"><CornerDownRight size={16} className="inline" /></span>}
       <Link
         href={`/org/${entry.slug}`}
         className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand font-semibold"
@@ -191,7 +191,7 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
           {entry.name}
         </Link>
       </td>
-      <td className="px-4 py-3 text-sm text-grey hidden md:table-cell">{entry.format}</td>
+      <td className="px-4 py-3 text-base text-grey hidden md:table-cell">{entry.format}</td>
       <td className="px-4 py-3 text-right font-semibold">
         {entry.totalStars.toLocaleString('en-GB')}
       </td>
@@ -246,12 +246,12 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
           : `Showing ${filteredAndSorted.length} of ${entries.length} organisations`}
       </p>
 
-      <p className="md:hidden text-sm text-grey">
+      <p className="md:hidden text-base text-grey">
         Live repositories are on GitHub. Active ones are unarchived and have had a push in the last 180 days.
       </p>
 
       {/* Mobile sort controls */}
-      <div className="md:hidden flex items-center gap-2 text-sm">
+      <div className="md:hidden flex items-center gap-2 text-base">
         <label htmlFor="mobile-sort" className="text-grey shrink-0">Sort by:</label>
         <select
           id="mobile-sort"
@@ -290,7 +290,7 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
         <table
           className="w-full border-collapse"
         >
-          <caption className="text-sm text-grey pb-3 text-left">
+          <caption className="text-base text-grey pb-3 text-left">
             {hasUnavailableData
               ? <><strong>Active:</strong> currently on GitHub, not archived, and pushed to within 180 days. <strong>Live:</strong> currently on GitHub. <strong>Unavailable:</strong> previously on GitHub but not currently found.</>
               : <><strong>Active:</strong> currently on GitHub, not archived, and pushed to within 180 days. <strong>Live:</strong> currently on GitHub.</>}

@@ -1,6 +1,5 @@
 'use client';
 
-import { Search } from 'lucide-react';
 import type { FilterState, GroupedFormats } from '@/lib/types';
 
 interface Props {
@@ -61,14 +60,13 @@ export default function SearchAndFilter({ filters, onFiltersChange, availableFor
         <label htmlFor="search" className="block text-xl font-bold mb-2">
           Search by organisation name
         </label>
-        <div className="relative max-w-2xl">
-          <Search aria-hidden="true" className="absolute top-3 left-3 pointer-events-none" />
+        <div className="max-w-2xl">
           <input
             id="search"
             type="search"
             value={filters.searchQuery}
             onChange={(e) => onFiltersChange({ ...filters, searchQuery: e.target.value })}
-            className="w-full pl-11 pr-2 h-12 text-base sm:text-lg border-2 border-ink rounded-none"
+            className="w-full px-3 h-12 text-base sm:text-lg border-2 border-ink rounded-none"
           />
         </div>
       </div>

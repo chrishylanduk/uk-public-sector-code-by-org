@@ -49,7 +49,7 @@ export default async function HomePage() {
           </dl>
           <p className="text-grey mb-5">Code statistics updated <LocalTime iso={buildDate.toISOString()} /></p>
           <Link href="/data" className="inline-block bg-brand text-white font-bold text-sm sm:text-base px-3 sm:px-4 py-3 action hover:bg-dark-brand">
-            Get the mapping data <span className="font-normal whitespace-nowrap">(CSV or JSON)</span> →
+            Get the mapping data <span className="font-normal whitespace-nowrap">(CSV or JSON)</span>
           </Link>
         </div>
         <Image src="/civic.svg" width={360} height={210} alt="" className="hidden lg:block w-[30%] max-w-[360px]" />

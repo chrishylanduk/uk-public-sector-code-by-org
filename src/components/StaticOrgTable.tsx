@@ -24,7 +24,7 @@ export default function StaticOrgTable({ entries, hasUnavailableData }: Props) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-collapse">
-        <caption className="text-xs text-grey pb-2 text-left">{key}</caption>
+        <caption className="text-base text-grey pb-2 text-left">{key}</caption>
         <thead>
           <tr className="bg-light-grey [&>th]:shadow-[0_2px_0_0_#29221f]">
             <th scope="col" className="px-4 py-3 text-left font-bold">Organisation</th>
@@ -45,7 +45,7 @@ export default function StaticOrgTable({ entries, hasUnavailableData }: Props) {
                   {entry.name}
                 </Link>
               </td>
-              <td className="px-4 py-3 text-sm text-grey hidden md:table-cell">{entry.format}</td>
+              <td className="px-4 py-3 text-base text-grey hidden md:table-cell">{entry.format}</td>
               <td className="px-4 py-3 text-right font-semibold">{entry.totalStars.toLocaleString('en-GB')}</td>
               <td className="px-4 py-3 text-right">{entry.repoCount.toLocaleString('en-GB')}</td>
               <td className="px-4 py-3 text-right hidden lg:table-cell">{entry.totalRepoCount.toLocaleString('en-GB')}</td>

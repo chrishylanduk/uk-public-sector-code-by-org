@@ -20,11 +20,26 @@ body {
 }
 
 input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  place-items: center;
   width: 1.75rem;
   height: 1.75rem;
   flex-shrink: 0;
-  accent-color: var(--color-brand);
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: white;
+  color: var(--color-ink);
   cursor: pointer;
+}
+
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 1rem;
+  height: 0.5625rem;
+  border-left: 0.25rem solid currentColor;
+  border-bottom: 0.25rem solid currentColor;
+  transform: translateY(-0.125rem) rotate(-45deg);
 }
 
 .action {

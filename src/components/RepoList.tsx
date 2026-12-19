@@ -69,8 +69,8 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
       onClick={() => handleFilterChange(value)}
       aria-pressed={effectiveFilter === value}
       aria-label={FILTER_LABELS[value]}
-      className={`px-3 py-1.5 text-sm focus:outline-2 focus:outline-orange
-        ${effectiveFilter === value ? 'bg-orange text-white font-medium' : 'bg-white hover:bg-light-grey'}
+      className={`px-3 py-2 text-base focus:outline-2 focus:outline-brand
+        ${effectiveFilter === value ? 'bg-brand text-white font-medium' : 'bg-white hover:bg-light-grey'}
         ${borderLeft ? 'border-l border-mid-grey' : ''}`}
     >
       {label}
@@ -83,39 +83,34 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
         <div
           role="group"
           aria-label="Repository filter"
-          className="flex border border-mid-grey rounded overflow-hidden w-fit"
+          className="flex border border-mid-grey flex-wrap w-fit"
         >
           {filterBtn('active', 'Active', false)}
           {filterBtn('all', 'Live')}
           {hasUnavailable && filterBtn('unavailable', 'Unavailable')}
         </div>
-        <p className="text-xs text-grey">
-          <strong>Active:</strong> currently on GitHub, not archived, and pushed to within 180 days.
-          {' '}<strong>Live:</strong> currently on GitHub.
-          {hasUnavailable && <> <strong>Unavailable:</strong> previously on GitHub but not currently found.</>}
-        </p>
-        <p className="text-sm text-grey">
+        <p className="text-base text-grey">
           {`Showing ${startIndex + 1}–${Math.min(startIndex + perPage, sorted.length)} of ${sorted.length} ${isUnavailableView ? 'unavailable' : effectiveFilter === 'active' ? 'active' : 'live'} ${sorted.length === 1 ? 'repository' : 'repositories'}, sorted ${isUnavailableView ? 'by organisation then name' : 'by stars'}`}
         </p>
       </div>
 
       {isUnavailableView ? (
-        <table className="w-full text-sm mb-6">
+        <table className="w-full table-fixed wrap-anywhere text-base mb-6">
           <thead>
             <tr className="border-b border-mid-grey text-left text-grey">
-              <th scope="col" className="py-2 pr-4 font-medium w-px whitespace-nowrap">GitHub organisation</th>
+              <th scope="col" className="py-2 pr-4 font-medium">GitHub organisation</th>
               <th scope="col" className="py-2 font-medium">Repository name</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-mid-grey">
             {(currentItems as UnavailableRepo[]).map((repo) => (
               <tr key={repo.url}>
-                <td className="py-2 pr-4 w-px whitespace-nowrap">
+                <td className="py-2 pr-4">
                   <a
                     href={`https://github.com/${repo.owner}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+                    className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
                   >
                     {repo.owner}
                   </a>
@@ -125,7 +120,7 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
                     href={repo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
+                    className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand"
                   >
                     {repo.name}
                   </a>
@@ -143,20 +138,20 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
       )}
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-between border-t border-mid-grey pt-4">
+        <div className="flex flex-wrap gap-3 items-center justify-between border-t border-mid-grey pt-4">
           <button
             onClick={() => { setCurrentPage((p) => Math.max(1, p - 1)); scrollToRepos(); }}
             disabled={currentPage === 1}
-            className="px-4 py-2 bg-orange text-white rounded hover:bg-dark-orange disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-orange"
+            className="px-4 py-2 bg-brand text-white action hover:bg-dark-brand disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-brand"
             aria-label="Previous page"
           >
             Previous
           </button>
-          <span className="text-sm text-grey">Page {currentPage} of {totalPages}</span>
+          <span className="text-base text-grey">Page {currentPage} of {totalPages}</span>
           <button
             onClick={() => { setCurrentPage((p) => Math.min(totalPages, p + 1)); scrollToRepos(); }}
             disabled={currentPage === totalPages}
-            className="px-4 py-2 bg-orange text-white rounded hover:bg-dark-orange disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-orange"
+            className="px-4 py-2 bg-brand text-white action hover:bg-dark-brand disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-brand"
             aria-label="Next page"
           >
             Next

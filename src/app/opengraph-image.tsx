@@ -5,6 +5,7 @@ import { fetchGithubRepos, fetchAllGovUkOrgs, fetchPlanningDataOrgs, fetchLgaFte
 import { processOrganisationData, getOrgList } from '@/lib/data-processor';
 
 export const dynamic = 'force-static';
+export const alt = 'UK Public Sector Code by Organisation. Explore open source repositories and download the mapping of GitHub accounts to public bodies.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -14,49 +15,37 @@ export default async function OgImage() {
   ]);
   const organisations = await processOrganisationData(repos, govOrgs, planningOrgs, lgaFteData, csStatsFteData);
   const orgList = getOrgList(organisations);
-  const totalRepos = orgList.reduce((sum, e) => sum + e.repoCount, 0);
-
-  const iconBuffer = readFileSync(path.join(process.cwd(), 'src/app/icon.png'));
-  const iconSrc = `data:image/png;base64,${iconBuffer.toString('base64')}`;
+  const accountCount = new Set(orgList.flatMap(org => org.githubOrgs.map(name => name.toLowerCase()))).size;
+  const liveCount = orgList.reduce((sum, org) => sum + org.totalRepoCount, 0);
+  const illustration = readFileSync(path.join(process.cwd(), 'public/civic.svg'), 'base64');
 
   return new ImageResponse(
     (
-      <div
-        style={{
-          background: '#9a3412',
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '24px', padding: '0 80px', textAlign: 'center' }}>
-          { }
-          <img src={iconSrc} width={80} height={80} alt="" style={{ borderRadius: '14px' }} />
-          <div style={{ display: 'flex', color: 'white', fontSize: 56, fontWeight: 700, lineHeight: 1.15 }}>
-            UK Public Sector Code by Organisation
+      <div style={{ display: 'flex', flexDirection: 'column', width: '100%', height: '100%', background: 'white', color: '#29221f' }}>
+        <div style={{ display: 'flex', background: '#842600', color: 'white', borderBottom: '8px solid #ff9448', padding: '22px 60px', fontSize: 32, fontWeight: 700 }}>
+          publicsectorcodebyorg.co.uk
+        </div>
+        <div style={{ display: 'flex', flex: 1, alignItems: 'center', justifyContent: 'space-between', padding: '0 60px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', fontSize: 62, letterSpacing: -2, WebkitTextStroke: '1.5px #29221f', fontWeight: 700, lineHeight: 1.08 }}>
+            <span>UK Public Sector</span>
+            <span>Code by Organisation</span>
           </div>
-          <div style={{ display: 'flex', color: 'rgba(255,255,255,0.85)', fontSize: 26 }}>
-            Explore the open source code published by every UK public sector organisation
-          </div>
-          <div style={{ display: 'flex', gap: '48px', marginTop: '8px' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <div style={{ display: 'flex', color: 'white', fontSize: 44, fontWeight: 700 }}>
-                {orgList.length}
-              </div>
-              <div style={{ display: 'flex', color: 'rgba(255,255,255,0.75)', fontSize: 20 }}>organisations</div>
+          <img src={`data:image/svg+xml;base64,${illustration}`} width={414} height={242} alt="" />
+        </div>
+        <div style={{ display: 'flex', margin: '0 60px', padding: '32px 0 48px', borderTop: '2px solid #b1b4b6' }}>
+          {[
+            ['Organisations', orgList.length],
+            ['GitHub accounts', accountCount],
+            ['Live repositories', liveCount],
+          ].map(([label, value]) => (
+            <div key={label} style={{ display: 'flex', flexDirection: 'column', width: '33%', fontSize: 28 }}>
+              <span style={{ fontSize: 48, fontWeight: 700, WebkitTextStroke: '1px #29221f' }}>{value.toLocaleString('en-GB')}</span>
+              <span>{label}</span>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <div style={{ display: 'flex', color: 'white', fontSize: 44, fontWeight: 700 }}>
-                {totalRepos.toLocaleString('en-GB')}
-              </div>
-              <div style={{ display: 'flex', color: 'rgba(255,255,255,0.75)', fontSize: 20 }}>active repositories</div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     ),
-    { ...size }
+    size
   );
 }

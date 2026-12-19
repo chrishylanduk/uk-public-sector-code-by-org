@@ -4,6 +4,7 @@ import { processOrganisationData, getOrgList, getGroupedFormats } from '@/lib/da
 import OrgDirectory from '@/components/OrgDirectory';
 import StaticOrgTable from '@/components/StaticOrgTable';
 import LocalTime from '@/components/LocalTime';
+import Image from 'next/image';
 import Link from 'next/link';
 
 
@@ -17,38 +18,41 @@ export default async function HomePage() {
   const formats = getGroupedFormats(organisations);
 
   const buildDate = new Date();
-  const totalActiveRepos = orgList.reduce((sum, entry) => sum + entry.repoCount, 0);
+  const accountCount = new Set(orgList.flatMap(org => org.githubOrgs.map(name => name.toLowerCase()))).size;
   const totalLiveRepos = orgList.reduce((sum, entry) => sum + entry.totalRepoCount, 0);
   const totalUnavailableRepos = orgList.reduce((sum, entry) => sum + (entry.unavailableRepoCount ?? 0), 0);
   const hasUnavailableData = totalUnavailableRepos > 0;
 
   return (
     <div>
-      <div className="mb-10 max-w-3xl">
-        <h2 className="text-4xl font-bold mb-4 leading-tight tracking-tight">
-          Explore all the open source code from each UK public sector organisation
-        </h2>
-        <p className="text-lg mb-3">
-          Powered by a mapping of UK public sector organisations to their GitHub accounts, because each organisation has up to 20 accounts.
-        </p>
-        <p className="text-lg mb-3">
-          The mapping data is open and available for others to use:{' '}
-          <Link
-            href="/data"
-            className="text-orange underline hover:text-dark-orange focus:outline-2 focus:outline-orange"
-          >
-            get the mapping data
+      <div className="flex items-center justify-between gap-8 mb-7 border-b border-mid-grey pb-7">
+        <div>
+          <h1 className="font-bold text-4xl md:text-5xl tracking-tight leading-tight">
+            Explore UK public sector code
+          </h1>
+          <p className="text-lg md:text-xl max-w-2xl mt-3">
+            Public sector organisations often publish code across multiple GitHub accounts.
+            This site maps those accounts to the organisations behind them, so you can explore all their code in one place.
+            You can download the mapping to use in your own projects.
+          </p>
+          <dl className="grid grid-cols-3 sm:flex gap-2 sm:gap-10 mt-5 mb-2">
+            {[
+              ['Organisations', orgList.length],
+              ['GitHub accounts', accountCount],
+              ['Live repositories', totalLiveRepos],
+            ].map(([label, value]) => (
+              <div key={label} className="flex flex-col-reverse justify-end">
+                <dt className="text-xs sm:text-base">{label}</dt>
+                <dd className="font-bold text-xl sm:text-3xl">{value.toLocaleString('en-GB')}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-grey mb-5">Code statistics updated <LocalTime iso={buildDate.toISOString()} /></p>
+          <Link href="/data" className="inline-block bg-brand text-white font-bold text-sm sm:text-base px-3 sm:px-4 py-3 action hover:bg-dark-brand">
+            Get the mapping data <span className="font-normal whitespace-nowrap">(CSV or JSON)</span>
           </Link>
-          .
-        </p>
-        <p className="text-base mb-3">
-          Currently tracking <strong>{orgList.length} organisations</strong> and{' '}
-          <strong>{totalLiveRepos.toLocaleString('en-GB')} live repositories</strong>, of which{' '}
-          <strong>{totalActiveRepos.toLocaleString('en-GB')} are active</strong> (not archived, pushed to within 180 days).
-        </p>
-        <p className="text-sm text-grey">
-          Data last updated: <LocalTime iso={buildDate.toISOString()} />
-        </p>
+        </div>
+        <Image src="/civic.svg" width={360} height={210} alt="" className="hidden lg:block w-[30%] max-w-[360px]" />
       </div>
 
       <Suspense fallback={<StaticOrgTable entries={orgList} hasUnavailableData={hasUnavailableData} />}>

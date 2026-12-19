@@ -30,7 +30,7 @@ export default function StatLink({ filterValue, scrollTarget, children }: Props)
     <a
       href={`?filter=${filterValue}#${scrollTarget}`}
       onClick={handleClick}
-      className="underline hover:text-orange focus:outline-2 focus:outline-orange"
+      className="underline hover:text-brand focus:outline-2 focus:outline-brand"
     >
       {children}
     </a>

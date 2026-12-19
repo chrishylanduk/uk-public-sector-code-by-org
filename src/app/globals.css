@@ -56,14 +56,6 @@ input[type="checkbox"]:focus-visible {
   outline-offset: 2px;
 }
 
-.intro {
-  margin-top: -2rem;
-  padding-block: 2rem;
-  background: #fff1e2;
-  box-shadow: 0 0 0 100vmax #fff1e2;
-  clip-path: inset(0 -100vmax);
-}
-
 a, summary {
   text-underline-offset: 0.18em;
 }

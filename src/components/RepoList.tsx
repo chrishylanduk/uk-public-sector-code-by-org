@@ -83,7 +83,7 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
         <div
           role="group"
           aria-label="Repository filter"
-          className="flex border border-mid-grey rounded overflow-hidden w-fit"
+          className="flex border border-mid-grey flex-wrap w-fit"
         >
           {filterBtn('active', 'Active', false)}
           {filterBtn('all', 'Live')}
@@ -147,7 +147,7 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
           <button
             onClick={() => { setCurrentPage((p) => Math.max(1, p - 1)); scrollToRepos(); }}
             disabled={currentPage === 1}
-            className="px-4 py-2 bg-brand text-white rounded hover:bg-dark-brand disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-brand"
+            className="px-4 py-2 bg-brand text-white action hover:bg-dark-brand disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-brand"
             aria-label="Previous page"
           >
             Previous
@@ -156,7 +156,7 @@ export default function RepoList({ repos, unavailableRepos }: Props) {
           <button
             onClick={() => { setCurrentPage((p) => Math.min(totalPages, p + 1)); scrollToRepos(); }}
             disabled={currentPage === totalPages}
-            className="px-4 py-2 bg-brand text-white rounded hover:bg-dark-brand disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-brand"
+            className="px-4 py-2 bg-brand text-white action hover:bg-dark-brand disabled:bg-grey disabled:cursor-not-allowed focus:outline-2 focus:outline-brand"
             aria-label="Next page"
           >
             Next

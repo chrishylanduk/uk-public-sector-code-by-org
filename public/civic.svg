@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" fill="none" stroke="#29221f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="tree">
+      <path fill="#ff9448" d="M0 0C-34 0-12-62 0-62S34 0 0 0Z"/>
+      <path d="M0 20v-51m0 19 8-9"/>
+    </g>
+    <g id="column" fill="white">
+      <path d="M0 0h19v9H0zm3 9h13v59H3zm-3 59h19v9H0z"/>
+    </g>
+  </defs>
+  <circle cx="270" cy="65" r="39" fill="#ffcb66" stroke="none"/>
+  <path d="M17 86h50m-36-9h24m224 19h57m-21-9h-17M74 35l8 5 8-5m10-13 6 4 6-4"/>
+  <path fill="#ff9448" d="M179 55V9l35 10-35 10"/>
+  <path fill="#fff" d="M76 97 179 48l103 49zm9 0h188v11H85z"/>
+  <path d="m165 77-8 6 8 6m28-12 8 6-8 6m-11-18-6 20"/>
+  <path fill="#ffbd80" d="M98 108h162v77H98z"/>
+  <path fill="#29221f" d="M166 185v-35a13 13 0 0 1 26 0v35z"/>
+  <use href="#column" x="94" y="108"/>
+  <use href="#column" x="135" y="108"/>
+  <use href="#column" x="204" y="108"/>
+  <use href="#column" x="245" y="108"/>
+  <path fill="#fff" d="M85 185h188v8H85zm-9 8h206v8H76z"/>
+  <use href="#tree" x="47" y="181"/>
+  <use href="#tree" x="312" y="181"/>
+  <path d="M12 201h336"/>
+</svg>

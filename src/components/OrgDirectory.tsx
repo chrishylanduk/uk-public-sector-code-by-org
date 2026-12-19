@@ -150,9 +150,9 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
       >
         {entry.name}
       </Link>
-      <p className="text-xs text-grey mt-0.5">{entry.format}</p>
+      <p className="text-sm text-grey mt-0.5">{entry.format}</p>
       {(entry.fte != null || entry.digitalDataFte != null) && (
-        <p className="text-xs text-grey mt-0.5">
+        <p className="text-sm text-grey mt-0.5">
           {entry.fte != null && <span>Total FTE: {entry.fte.toLocaleString('en-GB')}</span>}
           {entry.fte != null && entry.digitalDataFte != null && <span> · </span>}
           {entry.digitalDataFte != null && <span>Digital &amp; data FTE: {entry.digitalDataFte.toLocaleString('en-GB')}</span>}
@@ -231,7 +231,7 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
         formatCounts={formatCounts}
       />
 
-      <label className="flex items-center gap-3 cursor-pointer">
+      <label className="flex items-center gap-3 cursor-pointer w-fit min-h-10">
         <input
           type="checkbox"
           checked={groupByParent}
@@ -264,7 +264,7 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
             }
             setFilters({ ...filters, sortField: field, sortDirection: field === 'name' ? 'asc' : 'desc' });
           }}
-          className="border border-mid-grey rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-brand bg-white"
+          className="min-w-0 border-2 border-ink px-2 py-2 focus:outline-none focus:ring-2 focus:ring-brand bg-white"
         >
           <option value="type">Type (default)</option>
           <option value="name">Name A–Z</option>
@@ -287,7 +287,7 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
       </div>
 
       {/* Desktop table layout */}
-      <div className="hidden md:block overflow-x-auto lg:overflow-x-clip">
+      <div className="hidden md:block overflow-x-auto xl:overflow-x-clip">
         <table
           className="w-full border-collapse"
         >
@@ -296,7 +296,7 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
               ? <><strong>Active:</strong> currently on GitHub, not archived, and pushed to within 180 days. <strong>Live:</strong> currently on GitHub. <strong>Unavailable:</strong> previously on GitHub but not currently found.</>
               : <><strong>Active:</strong> currently on GitHub, not archived, and pushed to within 180 days. <strong>Live:</strong> currently on GitHub.</>}
           </caption>
-          <thead className="sticky top-0 z-10">
+          <thead className="xl:sticky top-0 z-10">
             <tr className="bg-light-grey shadow-[0_2px_0_0_#29221f]">
               <th scope="col" className="px-4 py-3 text-left font-bold" aria-sort={getAriaSortValue('name')}>
                 <button onClick={() => handleSort('name')} className="flex items-center hover:underline focus:outline-2 focus:outline-brand" aria-label="Sort by organisation name">
@@ -310,23 +310,23 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
               </th>
               <th scope="col" className="px-4 py-3 text-right font-bold" aria-sort={getAriaSortValue('stars')}>
                 <button onClick={() => handleSort('stars')} className="flex items-center justify-end w-full hover:underline focus:outline-2 focus:outline-brand" aria-label="Sort by stars of active repositories">
-                  Stars of active repos{getSortIcon('stars')}
+                  Stars of active repositories{getSortIcon('stars')}
                 </button>
               </th>
               <th scope="col" className="px-4 py-3 text-right font-bold" aria-sort={getAriaSortValue('active-repos')}>
                 <button onClick={() => handleSort('active-repos')} className="flex items-center justify-end w-full hover:underline focus:outline-2 focus:outline-brand" aria-label="Sort by active repositories — currently on GitHub, not archived, and pushed to within 180 days">
-                  Active repos{getSortIcon('active-repos')}
+                  Active repositories{getSortIcon('active-repos')}
                 </button>
               </th>
               <th scope="col" className="px-4 py-3 text-right font-bold hidden lg:table-cell" aria-sort={getAriaSortValue('all-repos')}>
                 <button onClick={() => handleSort('all-repos')} className="flex items-center justify-end w-full hover:underline focus:outline-2 focus:outline-brand" aria-label="Sort by live repositories — currently on GitHub">
-                  Live repos{getSortIcon('all-repos')}
+                  Live repositories{getSortIcon('all-repos')}
                 </button>
               </th>
               {hasUnavailableData && (
                 <th scope="col" className="px-4 py-3 text-right font-bold" aria-sort={getAriaSortValue('unavailable-repos')}>
                   <button onClick={() => handleSort('unavailable-repos')} className="flex items-center justify-end w-full hover:underline focus:outline-2 focus:outline-brand" aria-label="Sort by unavailable repositories — previously on GitHub but not currently found">
-                    Unavailable repos{getSortIcon('unavailable-repos')}
+                    Unavailable repositories{getSortIcon('unavailable-repos')}
                   </button>
                 </th>
               )}
@@ -336,7 +336,7 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
                 </button>
               </th>
               <th scope="col" className="px-4 py-3 text-right font-bold hidden lg:table-cell" aria-sort={getAriaSortValue('digitalDataFte')}>
-                <button onClick={() => handleSort('digitalDataFte')} className="flex items-center justify-end w-full hover:underline focus:outline-2 focus:outline-brand" aria-label="Sort by digital and data FTE">
+                <button onClick={() => handleSort('digitalDataFte')} className="flex items-center justify-end w-full hover:underline focus:outline-2 focus:outline-brand" aria-label="Sort by digital &amp; data FTE">
                   Digital &amp; data FTE{getSortIcon('digitalDataFte')}
                 </button>
               </th>

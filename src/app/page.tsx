@@ -4,6 +4,7 @@ import { processOrganisationData, getOrgList, getGroupedFormats } from '@/lib/da
 import OrgDirectory from '@/components/OrgDirectory';
 import StaticOrgTable from '@/components/StaticOrgTable';
 import LocalTime from '@/components/LocalTime';
+import Image from 'next/image';
 import Link from 'next/link';
 
 
@@ -24,30 +25,33 @@ export default async function HomePage() {
 
   return (
     <div>
-      <div className="mb-7 border-b border-mid-grey pb-7">
-        <h1 className="font-bold text-4xl md:text-5xl tracking-tight leading-tight">
-          Explore UK public sector code
-        </h1>
-        <p className="text-lg md:text-xl max-w-2xl mt-3">
-          Find open source repositories by organisation, even when they&apos;re spread across multiple GitHub accounts.
-          You can also download our mapping of GitHub accounts to public sector organisations.
-        </p>
-        <dl className="grid grid-cols-3 sm:flex gap-2 sm:gap-10 my-5">
-          {[
-            ['Organisations', orgList.length],
-            ['GitHub accounts', accountCount],
-            ['Live repositories', totalLiveRepos],
-          ].map(([label, value]) => (
-            <div key={label} className="flex flex-col-reverse justify-end">
-              <dt className="text-xs sm:text-base">{label}</dt>
-              <dd className="font-bold text-xl sm:text-3xl">{value.toLocaleString('en-GB')}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link href="/data" className="inline-block bg-brand text-white font-bold text-sm sm:text-base px-3 sm:px-4 py-3 mb-4 shadow-[0_3px_0_#682000] hover:bg-dark-brand">
-          Get the mapping data <span className="font-normal whitespace-nowrap">(CSV or JSON)</span> →
-        </Link>
-        <p className="text-sm text-grey">Updated <LocalTime iso={buildDate.toISOString()} /></p>
+      <div className="flex items-center justify-between gap-8 mb-7 border-b border-mid-grey pb-7">
+        <div>
+          <h1 className="font-bold text-4xl md:text-5xl tracking-tight leading-tight">
+            Explore UK public sector code
+          </h1>
+          <p className="text-lg md:text-xl max-w-2xl mt-3">
+            Find open source repositories by organisation, even when they&apos;re spread across multiple GitHub accounts.
+            Download the mapping of GitHub accounts to public sector organisations as CSV or JSON.
+          </p>
+          <dl className="grid grid-cols-3 sm:flex gap-2 sm:gap-10 my-5">
+            {[
+              ['Organisations', orgList.length],
+              ['GitHub accounts', accountCount],
+              ['Live repositories', totalLiveRepos],
+            ].map(([label, value]) => (
+              <div key={label} className="flex flex-col-reverse justify-end">
+                <dt className="text-xs sm:text-base">{label}</dt>
+                <dd className="font-bold text-xl sm:text-3xl">{value.toLocaleString('en-GB')}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href="/data" className="inline-block bg-brand text-white font-bold text-sm sm:text-base px-3 sm:px-4 py-3 mb-4 action hover:bg-dark-brand">
+            Get the mapping data <span className="font-normal whitespace-nowrap">(CSV or JSON)</span> →
+          </Link>
+          <p className="text-sm text-grey">Updated <LocalTime iso={buildDate.toISOString()} /></p>
+        </div>
+        <Image src="/civic.svg" width={360} height={210} alt="" className="hidden lg:block w-[30%] max-w-[360px]" />
       </div>
 
       <Suspense fallback={<StaticOrgTable entries={orgList} hasUnavailableData={hasUnavailableData} />}>

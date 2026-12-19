@@ -26,7 +26,7 @@ export default function RepoCard({ repo }: Props) {
         <div className="flex-1 min-w-0 wrap-anywhere">
           <div className="flex items-start justify-between mb-2 flex-wrap gap-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="text-lg font-bold">
+              <h3 className="text-lg font-bold">
                 <a
                   href={repo.url}
                   target="_blank"
@@ -35,9 +35,9 @@ export default function RepoCard({ repo }: Props) {
                 >
                   {repo.name}
                 </a>
-              </h4>
+              </h3>
               {repo.archived && (
-                <span className="text-xs font-medium px-2 py-0.5 rounded bg-gray-200 text-gray-600">
+                <span className="text-xs font-medium px-2 py-0.5 bg-gray-200 text-gray-600">
                   Archived
                 </span>
               )}

@@ -68,13 +68,13 @@ export default function DataPage() {
       <div className="flex flex-wrap gap-3 mb-3">
         <a
           href={RAW_URL}
-          className="inline-block bg-brand text-white px-4 py-2 rounded hover:bg-dark-brand focus:outline-2 focus:outline-brand font-semibold"
+          className="inline-block bg-brand text-white px-4 py-2 action hover:bg-dark-brand focus:outline-2 focus:outline-brand font-semibold"
         >
           View JSON
         </a>
         <a
           href={CSV_URL}
-          className="inline-block bg-brand text-white px-4 py-2 rounded hover:bg-dark-brand focus:outline-2 focus:outline-brand font-semibold"
+          className="inline-block bg-brand text-white px-4 py-2 action hover:bg-dark-brand focus:outline-2 focus:outline-brand font-semibold"
         >
           View CSV
         </a>
@@ -85,7 +85,7 @@ export default function DataPage() {
       </p>
 
       <section className="mb-10">
-        <h3 className="text-2xl font-bold mb-6">Format</h3>
+        <h2 className="text-2xl font-bold mb-6">Format</h2>
         <p className="mb-4">
           Each entry has a <code className="font-mono bg-gray-100 px-1">type</code> field:{' '}
           <code className="font-mono bg-gray-100 px-1">gov_uk</code> entries reference the{' '}
@@ -95,15 +95,15 @@ export default function DataPage() {
           All entries include a <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">Wikidata</a> ID.
         </p>
 
-        <h4 className="text-lg font-bold mb-3">JSON</h4>
+        <h3 className="text-lg font-bold mb-3">JSON</h3>
 
-        <h5 className="font-bold mb-2">Schema</h5>
+        <h4 className="font-bold mb-2">Schema</h4>
         <p className="text-sm mb-4">
           <a href={SCHEMA_URL} className="text-brand underline hover:text-dark-brand font-mono" target="_blank" rel="noopener noreferrer">org-mapping.schema.json</a>
         </p>
 
-        <h5 className="font-bold mb-2">Example</h5>
-        <pre className="bg-gray-100 border border-mid-grey rounded p-4 text-sm overflow-x-auto mb-4">{`{
+        <h4 className="font-bold mb-2">Example</h4>
+        <pre role="region" aria-label="JSON example" tabIndex={0} className="bg-gray-100 border border-mid-grey p-4 text-sm overflow-x-auto mb-4">{`{
   "last_updated": "2026-03-30",
   "organisations": [
     {
@@ -132,8 +132,8 @@ export default function DataPage() {
   ]
 }`}</pre>
 
-        <h5 className="font-bold mb-2">Fields</h5>
-        <div className="overflow-x-auto mb-10"><table className="w-full border-collapse text-sm">
+        <h4 className="font-bold mb-2">Fields</h4>
+        <div role="region" aria-label="JSON fields" tabIndex={0} className="overflow-x-auto mb-10"><table className="w-full border-collapse text-sm">
           <thead>
             <tr className="bg-light-grey border-b-2 border-dark-brand">
               <th scope="col" className="px-3 py-2 text-left font-bold">Field</th>
@@ -176,19 +176,19 @@ export default function DataPage() {
           </tbody>
         </table></div>
 
-        <h4 className="text-lg font-bold mb-1">CSV</h4>
+        <h3 className="text-lg font-bold mb-1">CSV</h3>
         <p className="text-sm text-grey mb-3">One row per GitHub account.</p>
 
-        <h5 className="font-bold mb-2">Example</h5>
-        <pre className="bg-gray-100 border border-mid-grey rounded p-4 text-sm overflow-x-auto mb-4">{`github_account,org_type,govuk_slug,england_planning_data_reference,wikidata_id,site_slug,site_url
+        <h4 className="font-bold mb-2">Example</h4>
+        <pre role="region" aria-label="CSV example" tabIndex={0} className="bg-gray-100 border border-mid-grey p-4 text-sm overflow-x-auto mb-4">{`github_account,org_type,govuk_slug,england_planning_data_reference,wikidata_id,site_slug,site_url
 UKHomeOffice,gov_uk,home-office,,Q763388,home-office,https://publicsectorcodebyorg.co.uk/org/home-office
 UKHomeOfficeForms,gov_uk,home-office,,Q763388,home-office,https://publicsectorcodebyorg.co.uk/org/home-office
 HO-CTO,gov_uk,home-office,,Q763388,home-office,https://publicsectorcodebyorg.co.uk/org/home-office
 coventry-city-council,english_council,,COV,Q5179058,coventry-city-council,https://publicsectorcodebyorg.co.uk/org/coventry-city-council
 edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsectorcodebyorg.co.uk/org/city-of-edinburgh-council`}</pre>
 
-        <h5 className="font-bold mb-2">Columns</h5>
-        <div className="overflow-x-auto"><table className="w-full border-collapse text-sm">
+        <h4 className="font-bold mb-2">Columns</h4>
+        <div role="region" aria-label="CSV columns" tabIndex={0} className="overflow-x-auto"><table className="w-full border-collapse text-sm">
           <thead>
             <tr className="bg-light-grey border-b-2 border-dark-brand">
               <th scope="col" className="px-3 py-2 text-left font-bold">Column</th>
@@ -229,7 +229,7 @@ edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsecto
       </section>
 
       <section className="mb-10">
-        <h3 className="text-2xl font-bold mb-3">Related data sources</h3>
+        <h2 className="text-2xl font-bold mb-3">Related data sources</h2>
         <p className="mb-4 text-grey text-sm">
           Data sources used to build and enrich this site. Many fields in the mapping are keys into these datasets.
         </p>
@@ -324,7 +324,7 @@ edinburghcouncil,other,,,Q28530250,city-of-edinburgh-council,https://publicsecto
       </section>
 
       <section>
-        <h3 className="text-2xl font-bold mb-3">Contributing</h3>
+        <h2 className="text-2xl font-bold mb-3">Contributing</h2>
         <p>
           The mapping is maintained manually. If you spot an error or want to add an organisation,{' '}
           <a

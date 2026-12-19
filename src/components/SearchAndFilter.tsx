@@ -32,12 +32,12 @@ function FormatCheckbox({ format, count, filters, onFiltersChange }: {
         }}
         className=""
       />
-      <label htmlFor={id} className="ml-2 cursor-pointer">{format} <span className="text-grey">[{count}]</span></label>
+      <label htmlFor={id} className="pl-3 py-2 cursor-pointer">{format} <span className="text-grey">[{count}]</span></label>
     </div>
   );
 }
 
-const btnClass = 'text-xs underline hover:text-brand focus:outline-2 focus:outline-brand text-grey';
+const btnClass = 'min-h-8 text-base underline hover:text-brand focus:outline-2 focus:outline-brand text-grey';
 
 export default function SearchAndFilter({ filters, onFiltersChange, availableFormats, formatCounts }: Props) {
 
@@ -68,16 +68,14 @@ export default function SearchAndFilter({ filters, onFiltersChange, availableFor
             type="search"
             value={filters.searchQuery}
             onChange={(e) => onFiltersChange({ ...filters, searchQuery: e.target.value })}
-            placeholder="For example, Cabinet Office"
-            className="w-full pl-11 pr-2 h-12 text-base sm:text-lg border-2 border-ink focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand"
-            aria-label="Search organisations by name"
+            className="w-full pl-11 pr-2 h-12 text-base sm:text-lg border-2 border-ink rounded-none"
           />
         </div>
       </div>
 
       <details>
-        <summary className="font-bold cursor-pointer select-none text-brand underline">Filter by organisation type</summary>
-        <div className="mt-3 pl-4 border-l-2 border-mid-grey">
+        <summary className="w-fit py-1 text-lg cursor-pointer select-none text-brand underline">Filter by organisation type</summary>
+        <div className="mt-3 pl-4 border-l-4 border-mid-grey">
         <div className="mb-3 flex gap-3">
           <button type="button" className={btnClass} onClick={() => selectGroup(allFormats)}>
             Select all
@@ -87,15 +85,16 @@ export default function SearchAndFilter({ filters, onFiltersChange, availableFor
           </button>
         </div>
         <fieldset className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <legend className="sr-only">Organisation types</legend>
           {groups.map(({ label, formats }) => (
             <div key={label}>
-              <div className="flex items-baseline gap-3 mb-1">
+              <div className="flex flex-wrap items-baseline gap-x-3 mb-1">
                 <p className="text-sm font-semibold text-grey">{label}</p>
                 <button
                   type="button"
                   className={btnClass}
                   onClick={() => selectGroup(formats)}
-                  aria-label={`Select all ${label} types`}
+                  aria-label={`All ${label} types`}
                 >
                   All
                 </button>
@@ -103,7 +102,7 @@ export default function SearchAndFilter({ filters, onFiltersChange, availableFor
                   type="button"
                   className={btnClass}
                   onClick={() => deselectGroup(formats)}
-                  aria-label={`Deselect all ${label} types`}
+                  aria-label={`None of the ${label} types`}
                 >
                   None
                 </button>

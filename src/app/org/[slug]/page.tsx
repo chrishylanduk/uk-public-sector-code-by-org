@@ -135,7 +135,7 @@ export default async function OrganisationPage({
         );
       })()}
 
-      <div className="bg-light-grey p-6 rounded mb-8">
+      <div className="bg-light-grey p-6 mb-8">
         <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 ${org.unavailableRepos?.length ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
           <div>
             <p className="text-sm text-grey mb-1">Stars of active repositories</p>
@@ -230,7 +230,7 @@ export default async function OrganisationPage({
         </div>
       </div>
 
-      <h3 id="repositories" className="text-2xl font-bold mb-4">Repositories</h3>
+      <h2 id="repositories" className="text-2xl font-bold mb-4">Repositories</h2>
       <Suspense fallback={<StaticRepoList repos={org.repos} />}>
         <RepoList repos={org.repos} unavailableRepos={org.unavailableRepos} />
       </Suspense>

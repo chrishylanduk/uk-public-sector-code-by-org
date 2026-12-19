@@ -17,7 +17,7 @@ export default function StaticRepoList({ repos }: Props) {
 
   return (
     <div>
-      <p className="text-sm text-grey mb-4">
+      <p className="text-base text-grey mb-4">
         Showing all {active.length} active repositories, sorted by stars
       </p>
       <div className="space-y-4">

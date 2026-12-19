@@ -35,7 +35,7 @@ export default async function HomePage() {
             We’ve mapped those accounts to the organisations behind them, so you can explore all their code in one place.
             You can download the mapping to use in your own projects.
           </p>
-          <dl className="grid grid-cols-3 sm:flex gap-2 sm:gap-10 my-5">
+          <dl className="grid grid-cols-3 sm:flex gap-2 sm:gap-10 mt-5 mb-2">
             {[
               ['Organisations', orgList.length],
               ['GitHub accounts', accountCount],
@@ -47,10 +47,10 @@ export default async function HomePage() {
               </div>
             ))}
           </dl>
-          <Link href="/data" className="inline-block bg-brand text-white font-bold text-sm sm:text-base px-3 sm:px-4 py-3 mb-4 action hover:bg-dark-brand">
+          <p className="text-grey mb-5">Code statistics updated <LocalTime iso={buildDate.toISOString()} /></p>
+          <Link href="/data" className="inline-block bg-brand text-white font-bold text-sm sm:text-base px-3 sm:px-4 py-3 action hover:bg-dark-brand">
             Get the mapping data <span className="font-normal whitespace-nowrap">(CSV or JSON)</span> →
           </Link>
-          <p className="text-sm text-grey">Updated <LocalTime iso={buildDate.toISOString()} /></p>
         </div>
         <Image src="/civic.svg" width={360} height={210} alt="" className="hidden lg:block w-[30%] max-w-[360px]" />
       </div>

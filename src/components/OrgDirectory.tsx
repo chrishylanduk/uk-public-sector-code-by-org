@@ -150,15 +150,14 @@ export default function OrgDirectory({ entries, availableFormats, hasUnavailable
       >
         {entry.name}
       </Link>
-      <p className="text-sm text-grey mt-0.5">{entry.format}</p>
+      <p className="text-base text-grey mt-1">{entry.format}</p>
       {(entry.fte != null || entry.digitalDataFte != null) && (
-        <p className="text-sm text-grey mt-0.5">
+        <p className="text-grey flex flex-col mt-1">
           {entry.fte != null && <span>Total FTE: {entry.fte.toLocaleString('en-GB')}</span>}
-          {entry.fte != null && entry.digitalDataFte != null && <span> · </span>}
           {entry.digitalDataFte != null && <span>Digital &amp; data FTE: {entry.digitalDataFte.toLocaleString('en-GB')}</span>}
         </p>
       )}
-      <dl className="mt-1.5 text-sm flex flex-wrap gap-x-4 gap-y-1">
+      <dl className="mt-1.5 text-base flex flex-wrap gap-x-4 gap-y-1">
         <div className="flex gap-1">
           <dt className="text-grey">Stars of active repos:</dt>
           <dd className="font-semibold">{entry.totalStars.toLocaleString('en-GB')}</dd>

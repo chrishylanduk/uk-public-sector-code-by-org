@@ -39,7 +39,7 @@ export async function generateMetadata({
     description: `${org.name} has ${org.repoCount} active open source repositories with ${org.totalStars.toLocaleString('en-GB')} total stars on GitHub.`,
     openGraph: {
       title: `${org.name} - UK Public Sector Code by Organisation`,
-      description: `${org.repoCount} active repositories · ${org.totalStars.toLocaleString('en-GB')} total stars`,
+      description: `${org.repoCount} active repositories, ${org.totalStars.toLocaleString('en-GB')} total stars`,
     },
   };
 }
@@ -62,7 +62,7 @@ export default async function OrganisationPage({
   return (
     <div>
       <nav className="mb-6" aria-label="Breadcrumb">
-        <ol className="flex items-center space-x-2 text-sm">
+        <ol className="flex items-center space-x-2 text-base">
           <li>
             <Link
               href="/"
@@ -79,31 +79,35 @@ export default async function OrganisationPage({
       </nav>
 
       <h1 className="text-3xl md:text-4xl tracking-tight font-bold mb-2">{org.name}</h1>
-      <p className="text-grey mb-1">{org.format}</p>
-      <p className={`text-sm ${org.fte == null && org.digitalDataFte == null ? 'mb-6' : 'mb-1'}`}>
-        <svg className="inline-block w-4 h-4 mr-1 text-brand" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <a
-          href={org.webUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-brand underline hover:text-dark-brand focus:outline-2 focus:outline-brand break-all"
-        >
-          {org.webUrl}
-        </a>
-      </p>
-      {(org.fte != null || org.digitalDataFte != null) && (
-        <p className="text-sm mb-6 text-grey">
-          {org.fte != null && <span>Total FTE: <span className="font-semibold text-dark-brand">{org.fte.toLocaleString('en-GB')}</span></span>}
-          {org.fte != null && org.digitalDataFte != null && <span className="mx-2">·</span>}
-          {org.digitalDataFte != null && <span>Digital &amp; data FTE: <span className="font-semibold text-dark-brand">{org.digitalDataFte.toLocaleString('en-GB')}</span></span>}
-        </p>
-      )}
+      <p className="text-lg text-grey mb-3">{org.format}</p>
+      <dl className="max-w-5xl mb-6 text-base md:text-lg">
+        <div className="sm:grid sm:grid-cols-3 border-b border-mid-grey py-2">
+          <dt className="font-bold">Website</dt>
+          <dd className="sm:col-span-2 wrap-anywhere">
+            <a href={org.webUrl} target="_blank" rel="noopener noreferrer" className="text-brand underline hover:text-dark-brand">
+              {org.webUrl}
+            </a>
+          </dd>
+        </div>
+        {org.fte != null && (
+          <div className="sm:grid sm:grid-cols-3 border-b border-mid-grey py-2">
+            <dt className="font-bold">Total staff (FTE)</dt>
+            <dd className="sm:col-span-2">{org.fte.toLocaleString('en-GB')}</dd>
+          </div>
+        )}
+        {org.digitalDataFte != null && (
+          <div className="sm:grid sm:grid-cols-3 border-b border-mid-grey py-2">
+            <dt className="font-bold">Digital and data staff (FTE)</dt>
+            <dd className="sm:col-span-2">{org.digitalDataFte.toLocaleString('en-GB')}</dd>
+          </div>
+        )}
+      </dl>
       {(() => {
         const parent = org.parentSlug ? organisations.find((o) => o.slug === org.parentSlug) : null;
         const subs = organisations.filter((o) => o.parentSlug === org.slug);
         if (!parent && subs.length === 0) return null;
         return (
-          <div className="text-sm text-grey mb-6 space-y-1">
+          <div className="text-base md:text-lg mb-6 space-y-2">
             {parent && (
               <p>
                 Part of{' '}
@@ -135,36 +139,36 @@ export default async function OrganisationPage({
         );
       })()}
 
-      <div className="bg-light-grey p-6 mb-8">
+      <div className="bg-light-grey p-4 sm:p-6 mb-8">
         <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 ${org.unavailableRepos?.length ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
           <div>
-            <p className="text-sm text-grey mb-1">Stars of active repositories</p>
+            <p className="text-base text-grey mb-1">Stars of active repositories</p>
             <p className="text-3xl font-bold text-dark-brand">
               {org.totalStars.toLocaleString('en-GB')}
             </p>
           </div>
           <div>
-            <p className="text-sm text-grey mb-1">Active repositories</p>
+            <p className="text-base text-grey mb-1">Active repositories</p>
             <p className="text-3xl font-bold text-dark-brand">
               <StatLink filterValue="active" scrollTarget="repositories">{org.repoCount.toLocaleString('en-GB')}</StatLink>
             </p>
           </div>
           <div>
-            <p className="text-sm text-grey mb-1">Live repositories</p>
+            <p className="text-base text-grey mb-1">Live repositories</p>
             <p className="text-3xl font-bold text-dark-brand">
               <StatLink filterValue="all" scrollTarget="repositories">{org.totalRepoCount.toLocaleString('en-GB')}</StatLink>
             </p>
           </div>
           {org.unavailableRepos?.length ? (
             <div>
-              <p className="text-sm text-grey mb-1">Unavailable repositories</p>
+              <p className="text-base text-grey mb-1">Unavailable repositories</p>
               <p className="text-3xl font-bold text-dark-brand">
                 <StatLink filterValue="unavailable" scrollTarget="repositories">{org.unavailableRepos.length.toLocaleString('en-GB')}</StatLink>
               </p>
             </div>
           ) : null}
           <div>
-            <p className="text-sm text-grey mb-1">Languages of active repositories</p>
+            <p className="text-base text-grey mb-1">Languages of active repositories</p>
             {(() => {
               const activeRepos = org.repos.filter(isActiveRepo);
               const langCounts = new Map<string, number>();
@@ -178,7 +182,7 @@ export default async function OrganisationPage({
               const staticList = (
                 <ol className="mt-1 space-y-0.5">
                   {languages.slice(0, 3).map(({ name, pct }, i) => (
-                    <li key={name} className="text-sm">
+                    <li key={name} className="text-base">
                       <span className="text-grey mr-1">{i + 1}.</span>
                       <span className="font-semibold">{name}</span>
                       <span className="text-grey"> ({pct}%)</span>
@@ -194,12 +198,12 @@ export default async function OrganisationPage({
             })()}
           </div>
         </div>
-        <p className="text-xs text-grey mb-2">
+        <p className="text-base text-grey mb-4">
           <strong>Active:</strong> currently on GitHub, not archived, and pushed to within 180 days. <strong>Live:</strong> currently on GitHub.
           {org.unavailableRepos?.length ? <> <strong>Unavailable:</strong> previously on GitHub but not currently found.</> : null}
         </p>
         <div className="border-t border-mid-grey pt-4">
-          <p className="text-sm text-grey mb-1">GitHub accounts</p>
+          <p className="text-xl font-bold mb-2">GitHub accounts</p>
           <p className="text-base font-semibold [overflow-wrap:anywhere]">
             {[...org.githubOrgs].sort((a, b) => {
               const aCount = org.repos.filter((r) => r.owner === a && isActiveRepo(r)).length;
@@ -221,7 +225,7 @@ export default async function OrganisationPage({
                     >
                       {githubOrg}
                     </a>
-                    {isInactive && <span className="text-sm font-normal text-grey"> (inactive)</span>}
+                    {isInactive && <span className="text-base font-normal text-grey"> (inactive)</span>}
                   </span>
                 </span>
               );

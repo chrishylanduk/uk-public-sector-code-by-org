@@ -32,7 +32,7 @@ export default async function HomePage() {
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mt-3">
             Public sector organisations often publish code across multiple GitHub accounts.
-            We’ve mapped those accounts to the organisations behind them, so you can explore all their code in one place.
+            This site maps those accounts to the organisations behind them, so you can explore all their code in one place.
             You can download the mapping to use in your own projects.
           </p>
           <dl className="grid grid-cols-3 sm:flex gap-2 sm:gap-10 mt-5 mb-2">
